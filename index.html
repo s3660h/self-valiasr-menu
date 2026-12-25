@@ -21,12 +21,14 @@ footer{position:fixed;inset:auto 0 0;margin:auto;max-width:600px;padding:12px 18
 dialog{width:min(90%,430px);border:none;border-radius:26px;color:inherit;padding:24px}dialog::backdrop{background:#0a322979;backdrop-filter:blur(3px)}dialog button{width:100%;padding:11px;background:#075544;color:white;border-radius:15px}p{line-height:2} [hidden]{display:none!important}
 @media(max-width:390px){#hero svg{width:162px;left:-30px;top:1px}#hero{padding:22px 13px;height:150px}.art{width:62px;height:74px}.art svg{width:64px}.row{gap:8px}.desc b{font-size:14px}body{padding-inline:12px}}
 @media(max-height:440px){footer{position:static;padding:10px 0}body{padding-bottom:12px}#hero{display:none}}
+#mode,#retry{background:#f5e5bd;border-radius:15px;padding:9px 12px;font-size:13px}#retry{width:100%;margin-bottom:12px}#brand{font-size:17px}#dash{padding-bottom:35px}.summary{background:linear-gradient(125deg,#136b59,#073b35);color:#fff;display:flex;border-radius:25px;padding:25px 7px;box-shadow:0 9px 20px #073b351c}.summary div{flex:1;text-align:center}.summary div+div{border-right:1px solid #ffffff30}.summary strong{display:block;font-size:28px;color:#ffe1a1}.summary small{font-size:12px}nav{display:flex;overflow:auto;gap:4px;margin:17px 0}nav button{flex:auto;font-size:13px;white-space:nowrap;padding:9px 10px;border-radius:14px}nav .current{background:#095044;color:white}article,.scroll{border:1px solid #e5e9de;border-radius:21px;background:white;margin-bottom:16px;overflow:hidden}article{padding:16px}article h2{color:#167750;margin-top:10px}#refresh{font-size:12px;color:#18765f}.bars{display:flex;align-items:end;gap:9px;overflow:auto;padding:20px 0 6px}.bars div{display:flex;align-items:center;flex:1;flex-direction:column;font-size:12px;min-width:33px;gap:5px}.bars i{width:68%;max-width:40px;background:linear-gradient(#32ae85,#076251);border-radius:8px 8px 3px 3px}.bars div:nth-child(even) i{background:#eeb95b}.bars small{white-space:nowrap}.scroll{overflow:auto;max-height:55vh}table{border-collapse:separate;border-spacing:0;width:100%;white-space:pre;font-size:13px;text-align:right}td,th{padding:12px;border-bottom:1px solid #ecede7}th{position:sticky;top:0;background:#e1efe8;color:#12544a;z-index:1}tr:nth-child(even){background:#f7faf8}.empty{color:#57776d;text-align:center;font-size:14px}@media(max-width:380px){header button,#mode{font-size:11px;padding:7px}#brand{font-size:14px}header svg{width:28px}}
+.mix{display:flex;align-items:center;gap:18px;border-top:1px solid #e4ece9;margin-top:18px;padding-top:17px}.ring{width:98px;height:98px;flex:none;border-radius:50%;display:grid;place-items:center}.ring b{background:white;border-radius:50%;width:72px;height:72px;display:grid;place-items:center;font-size:13px}.legend{flex:1;font-size:12px}.legend .line{margin:5px 0;overflow-wrap:anywhere}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px}td{max-width:280px;white-space:pre-wrap;min-width:82px;overflow-wrap:anywhere}td:nth-child(3){min-width:112px}
 </style></head><body>
-<header><span><svg width="36" height="36" viewBox="0 0 40 40"><rect width="40" height="40" rx="14" fill="#075544"/><path d="M7 25h26M10 22a10 10 0 0120 0Z" stroke="#ffdb8e" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="10" r="2" fill="#ffdb8e"/></svg>غذای سلف</span><button id="rules">📜 قوانین</button></header>
-<div id="hero"><small id="today"></small><h1>ناهار چی میل داری؟</h1><span>🕐 سرو از ۱۳:۳۰ تا ۱۴:۳۰<br>📍 سالن غذاخوری، طبقه P</span></div>
-<section><h2 id="title"></h2><span id="sub"></span><button hidden id="back">بازگشت به منو ←</button></section>
+<header><span><svg width="36" height="36" viewBox="0 0 40 40"><rect width="40" height="40" rx="14" fill="#075544"/><path d="M7 25h26M10 22a10 10 0 0120 0Z" stroke="#ffdb8e" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="10" r="2" fill="#ffdb8e"/></svg><span id="brand">غذای سلف</span></span><button id="mode" hidden>📊 پنل مدیر</button><button id="rules">📜 قوانین</button></header>
+<button id="retry" hidden>↻ تلاش دوباره</button><div id="dash" hidden></div><div id="hero"><small id="today"></small><h1>ناهار چی میل داری؟</h1><span>🕐 سرو از ۱۳:۳۰ تا ۱۴:۳۰<br>📍 سالن غذاخوری، طبقه P</span></div>
+<section id="foodHead"><h2 id="title"></h2><span id="sub"></span><button hidden id="back">بازگشت به منو ←</button></section>
 <main id="list">🍽️ در حال آماده‌سازی منو… اگر منو باز نشد، در گفتگوی بازو «منوی هفته» را بزنید.</main>
-<footer><button id="cta"><span id="label"></span><span id="amount" aria-live="polite"></span></button><small id="hint"></small></footer>
+<footer id="paybar"><button id="cta"><span id="label"></span><span id="amount" aria-live="polite"></span></button><small id="hint"></small></footer>
 <dialog id="modal"><h2 id="caption"></h2><p id="copy"></p><button id="ok">متوجه شدم</button></dialog>
 <script>
 (()=>{
@@ -64,17 +66,122 @@ const today=new Date(Date.UTC(+parts.year,+parts.month-1,+parts.day,8));
 const dateFa=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',timeZone:tz}).format(d);
 const weekday=(today.getUTCDay()+6)%7;
 const weekly=[[5,'کشک و بادمجان',110000],[6,'عدس پلو',115000],[0,'پاستا چیکن',160000],[1,'خوراک مرغ',115000],[2,'قرمه سبزی مرغ',150000],[3,'جوجه کباب',175000]];
-const menu=data?.items||weekly.map(([day,name,price])=>{
+let menu=data?.items||weekly.map(([day,name,price])=>{
  const diff=(day-weekday+7)%7;
  return [day,dateFa(new Date(today.getTime()+diff*86400000)),name,price,diff>1];
 });
 const selected=new Set(data?.cart||[]);let review=false;
-const art=menu.map(m=>plate(m[2]));
+let art=menu.map(m=>plate(m[2]));
 $('hero').insertAdjacentHTML('beforeend',plate('جوجه'));
 $('today').textContent=fixed?days[weekday]+' • '+dateFa(today):data.today;
 function popup(title,msg){$('caption').textContent=title;$('copy').textContent=msg;$('modal').showModal()}
 $('ok').onclick=()=>$('modal').close();
 $('rules').onclick=()=>popup('📜 قوانین سلف','غذا از ساعت ۱۳:۳۰ تا ۱۴:۳۰ فقط در سالن غذاخوری طبقه P سرو می‌شود. برای هر روز یک پرس غذا می‌توانید سفارش دهید. هزینهٔ بسته‌بندی برای بیرون‌بر جداگانه دریافت می‌شود.');
+const publicKey='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7Yj0gTKvaoYYBityJwYbznQico/ISn7Okqk3VVMKpTRrvhcdbPS+XLKmxSsMg3+tYhz5Fffpg/S3QqwpI8jxbYHm0b+1MvU3MfcVZqzYW1jzVDtJRjSK6tiqdLks+lV3zID8akaDR8zN2HLp30k2BHg52+EqdZgZ6ZEhU7AFJ9s82rNwzO0iEB4zooFMT1VLMiytKFluHCgIkxVXuXAyY/+sR3C8qeGkit/GuqpOhCRKPfs/PoT0HstdnNl7jvnuBSfK5dfntzosBXXniMIojBQoIWoBDRMz3/z0YA5QwxBUBLopOpLPdENOn8S/xygNVePrB/ainsdo7ByfTX43vQIDAQAB';
+const enc=s=>new TextEncoder().encode(s),bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let endpoint;
+async function get(url,options={},ms=13000){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);
+ try{
+ const res=await fetch(url,{...options,credentials:'omit',cache:'no-store',redirect:'error',signal:c.signal});
+ if(!res.ok)throw Error('network');
+ return await res.text()
+ }finally{clearTimeout(timer)}
+}
+async function discover(){
+ const repo='s3660h/self-valiasr-menu';
+ const api='https://api.github.com/repos/'+repo+'/contents/location.json?ref=api-location';
+ let route;
+ try{route=JSON.parse(atob(JSON.parse(await get(api)).content))}
+ catch{route=JSON.parse(await get('https://raw.githubusercontent.com/'+repo+'/api-location/location.json'))}
+ if(!/^https:\/\/[a-z0-9-]+(?:\.app)?\.lhr\.life$/.test(route.url))throw Error();
+ return route.url+'/api'
+}
+async function request(action,args={}){
+ const rsa=await crypto.subtle.importKey('spki',bytes(publicKey),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const secret=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const key=await crypto.subtle.importKey('raw',secret,'AES-GCM',false,['encrypt','decrypt']);
+ const wrapped=await crypto.subtle.encrypt({name:'RSA-OAEP'},rsa,secret);
+ const body=enc(JSON.stringify({action,...args,init:window.Bale.WebApp.initData,ts:Math.floor(Date.now()/1000)}));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc('request')},key,body);
+ const payload=btoa(String.fromCharCode(...new Uint8Array(wrapped),...iv,...new Uint8Array(cipher)));
+ let result;
+ try{
+ endpoint=endpoint||await discover();
+ const msg=bytes(await get(endpoint,{method:'POST',body:payload},action==='checkout'?50000:16000));
+ const answer=await crypto.subtle.decrypt({name:'AES-GCM',iv:msg.slice(0,12),additionalData:enc('response')},key,msg.slice(12));
+ result=JSON.parse(new TextDecoder().decode(answer))
+ }catch(e){endpoint=null;throw Error('ارتباط با سلف برقرار نشد. لطفاً دوباره تلاش کنید.')}
+ if(result.error)throw Error(result.error);
+ return result
+}
+let active='week',report=null,adminMode=false,busy=false;
+function safe(value){const node=document.createElement('span');node.textContent=value||'—';return node.innerHTML}
+function switchMode(on){
+ adminMode=on;
+ for(const id of ['hero','list','foodHead','paybar'])$(id).hidden=on;
+ $('dash').hidden=!on;
+ $('mode').textContent=on?'🍽️ سفارش غذا':'📊 پنل مدیر';
+ $('brand').textContent=on?'مدیریت سلف':'غذای سلف';
+ if(on)charts();else render();
+ window.scrollTo(0,0)
+}
+const statusNames={approved:'فعال',disabled:'غیرفعال',pending:'منتظر تأیید',rejected:'رد شده',paid:'پرداخت‌شده',pending_payment:'در انتظار پرداخت',failed:'ناموفق'};
+function grid(head,rows){
+ return '<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+safe(String(x??'—'))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(rows.length?'':'<p class="empty">در این بخش هنوز موردی ثبت نشده است.</p>')+'</div>'
+}
+function bars(labels,values){
+ const max=Math.max(...values,1);
+ return '<div class="bars">'+labels.map((l,i)=>'<div><b>'+fa(values[i])+'</b><i style="height:'+Math.max(2,values[i]*85/max)+'px"></i><small>'+safe(l)+'</small></div>').join('')+'</div>'
+}
+function mix(rows,foods){
+ if(!rows.length)return '';
+ const colors=['#0d7964','#f0b14f','#8469ad','#be634d','#73a2be','#8b9e4f','#bf839c'];
+ let start=0,parts=[],legend='';
+ foods.forEach((food,i)=>{
+  const n=rows.filter(x=>x.food===food).length,end=start+100*n/rows.length,color=colors[i%colors.length];
+  parts.push(color+' '+start+'% '+end+'%');start=end;
+  legend+='<div class="line"><span><i style="background:'+color+'"></i>'+safe(food)+'</span><b>'+fa(n)+'</b></div>'
+ });
+ return '<div class="mix"><div class="ring" style="background:conic-gradient('+parts.join(',')+')"><b>'+fa(rows.length)+' پرس</b></div><div class="legend">'+legend+'</div></div>'
+}
+function charts(){
+ const r=report, stats=r.stats;
+ const tabs={week:'هفته',tomorrow:'فردا',month:'ماه',people:'اعضا',orders:'سفارش‌ها'};
+ const registered=(stats.approved||0)+(stats.disabled||0)+(stats.pending||0);
+ const week=r.entries.filter(x=>x.index<7),tomorrow=r.entries.filter(x=>x.tomorrow);
+ const kpi=(a,b)=>'<div><small>'+a+'</small><strong>'+fa(b)+'</strong></div>';
+ let html='<div class="summary">'+kpi('🍽️ پرس فردا',tomorrow.length)+kpi('📆 پرس هفته',week.length)+kpi('👥 ثبت‌نام',registered)+'</div><nav>'+Object.keys(tabs).map(k=>'<button data-tab="'+k+'" class="'+(active===k?'current':'')+'">'+tabs[k]+'</button>').join('')+'</nav>';
+ let title,chart,details,metric;
+ if(active==='month'){
+ title='تعداد خرید موفق در '+safe(r.month); metric=fa(r.counts.reduce((a,b)=>a+b,0))+' سفارش';
+ chart=bars(r.counts.map((_,i)=>fa(i+1)),r.counts);
+ details=grid(['روز ماه','تعداد سفارش پرداخت‌شده'],r.counts.map((n,i)=>[fa(i+1),fa(n)]))
+ }else if(active==='people'){
+ title='وضعیت ثبت‌نام‌ها';metric=fa(registered)+' عضو';
+ const keys=['approved','pending','disabled','rejected'];
+ chart=bars(keys.map(k=>statusNames[k]),keys.map(k=>stats[k]||0));
+ details=grid(['نام و نام خانوادگی','موبایل','وضعیت'],r.members.map(([a,b,p,s])=>[a+' '+b,p,statusNames[s]]))
+ }else if(active==='orders'){
+ title='آخرین سفارش‌ها';metric=fa(r.recent.length)+' سفارش';
+ const keys=['paid','pending_payment','failed'];
+ chart=bars(keys.map(k=>statusNames[k]),keys.map(k=>r.recent.filter(x=>x.status===k).length));
+ details=grid(['شماره','نام و نام خانوادگی','موبایل','مبلغ (تومان)','وضعیت','شرح'],r.recent.map(x=>[fa(x.id),x.first+' '+x.last,x.phone,fa(x.total),statusNames[x.status]||x.status,x.details]))
+ }else{
+ const t=active==='tomorrow',rows=t?tomorrow:week;
+ title=t?'فردا • '+safe(r.tomorrow):safe(r.week[0])+' تا '+safe(r.week[6]);
+ metric=money(rows.reduce((sum,x)=>sum+x.price,0));
+ const foods=[...new Set(rows.map(x=>x.food))];
+ chart=t?(foods.length?bars(foods,foods.map(food=>rows.filter(x=>x.food===food).length)):'<p class="empty">برای فردا هنوز خریدی نهایی نشده است.</p>'):bars(r.week.map(d=>d.split(' ')[0]),r.week.map((_,i)=>rows.filter(x=>x.index===i).length));
+ if(!t)chart+=mix(rows,foods);
+ details=grid(['روز سرو','غذا','نام و نام خانوادگی','موبایل','تومان','سفارش'],rows.map(x=>[x.day,x.food,x.name,x.phone,fa(x.price),fa(x.id)]))
+ }
+ $('dash').innerHTML=html+'<article><div class="line"><b>'+title+'</b><button id="refresh">↻ تازه‌سازی</button></div><h2>'+metric+'</h2>'+chart+'</article>'+details;
+ $('dash').querySelectorAll('button[data-tab]').forEach(el=>el.onclick=()=>{active=el.dataset.tab;charts()});
+ $('refresh').onclick=()=>load(true)
+}
+$('mode').onclick=()=>switchMode(!adminMode);
+
 function render(){
  $('title').textContent=review?'🛒 سبد شما':'منوی هفته';
  $('back').hidden=!review;$('sub').hidden=review;
@@ -92,29 +199,88 @@ function render(){
  $('list').append(row)
  });
  if(!menu.length)$('list').textContent='هنوز غذایی برای این هفته ثبت نشده است.';
- $('label').textContent=review?'ادامه در بله ←':'🛒 سبد من ('+fa(selected.size)+')';
+ $('label').textContent=review?'💳 پرداخت':'🛒 سبد من ('+fa(selected.size)+')';
  $('amount').textContent=money(total);
- $('cta').disabled=!selected.size;
- $('hint').textContent=!insideBale?'برای ثبت سفارش از داخل بله وارد شوید':review?'تأیید نهایی و پرداخت در گفتگوی بازو':'برای هر روز یک غذا انتخاب کنید';
+ $('cta').disabled=busy||!sessionReady||!selected.size;
+ $('hint').textContent=!insideBale?'برای ثبت سفارش از داخل بله وارد شوید':review?'پرداخت با کیف پول بله':'برای هر روز یک غذا انتخاب کنید';
 }
 $('back').onclick=()=>{review=false;render()};
-$('cta').onclick=()=>{
+let sessionReady=false;
+function setBusy(on){
+ busy=on;
+ $('list').inert=on;
+ $('back').disabled=on;$('mode').disabled=on;
+ $('cta').disabled=on||!sessionReady||!selected.size;
+}
+async function load(keep=false){
+ if(busy)return;
+ setBusy(true);
+ $('hint').textContent='در حال دریافت منوی سلف…';
+ if($('refresh'))$('refresh').disabled=true;
+ try{
+ const result=await request('home');
+ data=result;sessionReady=true;report=data.admin||null;
+ menu=data.items;art=menu.map(m=>plate(m[2]));
+ selected.clear();data.cart.forEach(x=>selected.add(x));review=false;
+ $('today').textContent=data.today;
+ $('retry').onclick=()=>load();$('retry').hidden=true;$('mode').hidden=!report;
+ switchMode(!!report&&(!keep||adminMode));
+ }catch(e){
+ sessionReady=false;$('retry').hidden=false;
+ $('hint').textContent=e.message;
+ if(adminMode){$('dash').replaceChildren();report=null;$('mode').hidden=true;switchMode(false)}
+ $('retry').textContent='↻ '+e.message+' • تلاش دوباره'
+ }finally{setBusy(false)}
+}
+$('retry').onclick=()=>load();
+async function settled(id,result){
+ const state=typeof result==='string'?result:result?.status;
+ $('hint').textContent='⏳ بررسی تأیید پرداخت…';
+ let paid=false;
+ try{
+ for(let n=0;n<(state==='cancelled'||state==='failed'?1:5);n++){
+ if(n)await new Promise(r=>setTimeout(r,2500));
+ const status=await request('status',{id});
+ if(status.status==='paid'){paid=true;break}
+ }
+ }catch{}finally{setBusy(false)}
+ if(paid){
+ selected.clear();review=false;render();
+ popup('✅ خرید موفق بود','سفارش شمارهٔ '+fa(id)+' پرداخت و نهایی شد. نوش جان! 💚');
+ await load(true)
+ }else{
+ $('hint').textContent='شماره سفارش '+fa(id);
+ popup(state==='cancelled'?'پرداخت لغو شد':state==='failed'?'پرداخت ناموفق بود':'⏳ در انتظار تأیید بله',
+ state==='cancelled'||state==='failed'?'انتخاب‌های شما باقی مانده‌اند.':'هنوز تأیید پرداخت نرسیده است. دوباره پرداخت نکنید. پس از تأیید، رسید در گفتگو ارسال می‌شود.');
+ if(state!=='cancelled'&&state!=='failed'){
+ $('cta').disabled=true;$('retry').hidden=false;$('retry').textContent='↻ بررسی پرداخت سفارش '+fa(id);
+ $('retry').onclick=()=>{setBusy(true);settled(id,{status:'pending'})}
+ }
+ }
+}
+$('cta').onclick=async()=>{
+ if(busy||!sessionReady)return;
  if(!review){review=true;render();window.scrollTo(0,0);return}
  const app=window.Bale?.WebApp;
- const failed=()=>popup('🍽️ ادامه در بله','پنجره را ببندید و غذا را از دکمه‌های همان پیام انتخاب کنید.');
- if(!app?.sendData||!insideBale)return failed();
- const order=fixed?{kind:'weekly',date:today.toISOString().slice(0,10),items:weekly.filter(x=>selected.has(x[0]))}:{kind:'meal',version:data.v,days:[...selected]};
- try{app.sendData(JSON.stringify(order))}catch{failed()}
+ if(!app?.openInvoice||app.isVersionAtLeast?.('1.3')===false)return popup('پرداخت در بله','برای پرداخت، بله را به‌روزرسانی کنید.');
+ setBusy(true);$('retry').hidden=true;$('retry').onclick=()=>load();$('hint').textContent='🧾 ساخت صورتحساب…';
+ try{
+ const order=await request('checkout',{days:[...selected],version:data.v});
+ $('hint').textContent='💳 پرداخت در کیف پول بله';
+ let handled=false;
+ const finish=res=>{if(handled)return;handled=true;clearTimeout(timer);settled(order.id,res)};
+ const timer=setTimeout(()=>finish('pending'),120000);
+ try{app.openInvoice(order.invoice,finish)}catch(e){clearTimeout(timer);throw Error('صفحه پرداخت باز نشد. نسخه بله را بررسی کنید.')}
+ }catch(e){setBusy(false);$('hint').textContent='پرداخت انجام نشد';popup('⚠️ پرداخت',e.message);$('retry').hidden=false;$('retry').textContent='↻ تازه‌سازی منو'}
 };
 render();
+setBusy(false);
 if(insideBale){
  const app=window.Bale?.WebApp;
- if(!app||app.isMiniAppSupported===false){
-   $('hint').textContent='مینی‌اپ در این نسخه در دسترس نیست. بله را به‌روز کنید یا از منوی هفته استفاده کنید.';
- }else{
-   app.ready();
-   app.expand?.();
- }
+ if(app){
+ try{app.ready();app.expand?.()}catch{}
+ if(app.initData)load();else $('hint').textContent='اطلاعات ورود دریافت نشد. مینی‌اپ را از منوی بله باز کنید.'
+ }else $('hint').textContent='مینی‌اپ در این نسخه در دسترس نیست.'
 }
 })();
 </script></body></html>
