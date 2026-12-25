@@ -57,11 +57,21 @@ const raw=new URLSearchParams(location.search).get('m');
 let data=null;
 try{if(raw)data=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))}catch{}
 if(!Array.isArray(data?.items)||!Array.isArray(data?.cart)||!data.items.every(x=>Array.isArray(x)&&typeof x[2]==='string'))data=null;
-const demo=!data, menu=data?.items||[[5,'نمونه','زرشک پلو',100000,1],[6,'نمونه','خوراک سبزیجات',80000,1],[0,'نمونه','ماکارونی',90000,1]];
+const fixed=!data;
+const now=new Date(),tz='Asia/Tehran';
+const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).map(p=>[p.type,p.value]));
+const today=new Date(Date.UTC(+parts.year,+parts.month-1,+parts.day,8));
+const dateFa=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',timeZone:tz}).format(d);
+const weekday=(today.getUTCDay()+6)%7;
+const weekly=[[5,'کشک و بادمجان',110000],[6,'عدس پلو',115000],[0,'پاستا چیکن',160000],[1,'خوراک مرغ',115000],[2,'قرمه سبزی مرغ',150000],[3,'جوجه کباب',175000]];
+const menu=data?.items||weekly.map(([day,name,price])=>{
+ const diff=(day-weekday+7)%7;
+ return [day,dateFa(new Date(today.getTime()+diff*86400000)),name,price,diff>1];
+});
 const selected=new Set(data?.cart||[]);let review=false;
 const art=menu.map(m=>plate(m[2]));
 $('hero').insertAdjacentHTML('beforeend',plate('جوجه'));
-$('today').textContent=demo?'پیش‌نمایش • منوی نمونه':data.today;
+$('today').textContent=fixed?days[weekday]+' • '+dateFa(today):data.today;
 function popup(title,msg){$('caption').textContent=title;$('copy').textContent=msg;$('modal').showModal()}
 $('ok').onclick=()=>$('modal').close();
 $('rules').onclick=()=>popup('📜 قوانین سلف','غذا از ساعت ۱۳:۳۰ تا ۱۴:۳۰ فقط در سالن غذاخوری طبقه P سرو می‌شود. برای هر روز یک پرس غذا می‌توانید سفارش دهید. هزینهٔ بسته‌بندی برای بیرون‌بر جداگانه دریافت می‌شود.');
@@ -85,16 +95,16 @@ function render(){
  $('label').textContent=review?'ادامه در بله ←':'🛒 سبد من ('+fa(selected.size)+')';
  $('amount').textContent=money(total);
  $('cta').disabled=!selected.size;
- $('hint').textContent=demo?'نسخه نمایشی • برای سفارش، از منوی بازو وارد شوید':review?'تأیید نهایی و پرداخت در گفتگوی بازو':'برای هر روز یک غذا انتخاب کنید';
+ $('hint').textContent=!insideBale?'برای ثبت سفارش از داخل بله وارد شوید':review?'تأیید نهایی و پرداخت در گفتگوی بازو':'برای هر روز یک غذا انتخاب کنید';
 }
 $('back').onclick=()=>{review=false;render()};
 $('cta').onclick=()=>{
  if(!review){review=true;render();window.scrollTo(0,0);return}
  const app=window.Bale?.WebApp;
- if(demo)return popup('🍽️ سفارش در بله','منوی تازه را از گفتگوی بازو باز کنید.');
  const failed=()=>popup('🍽️ ادامه در بله','پنجره را ببندید و غذا را از دکمه‌های همان پیام انتخاب کنید.');
  if(!app?.sendData||!insideBale)return failed();
- try{app.sendData(JSON.stringify({kind:'meal',version:data.v,days:[...selected]}))}catch{failed()}
+ const order=fixed?{kind:'weekly',date:today.toISOString().slice(0,10),items:weekly.filter(x=>selected.has(x[0]))}:{kind:'meal',version:data.v,days:[...selected]};
+ try{app.sendData(JSON.stringify(order))}catch{failed()}
 };
 render();
 if(insideBale){
