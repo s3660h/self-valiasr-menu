@@ -68,7 +68,7 @@ const weekday=(today.getUTCDay()+1)%7;
 const weekly=[['کشک و بادمجان',220000],['عدس پلو با کشمش',230000],['پاستا چیکن آلفردو',320000],['خوراک مرغ و سیب‌زمینی',230000],['قرمه سبزی با مرغ',300000],['جوجه کباب',350000],['خوراک قارچ',222000],['پلو قیمه با گوشت گوسفندی',350000],['شوید پلو با شنسل',260000],['خوراک پاچین',230000],['خورشت کرفس',250000],['زرشک پلو با مرغ',350000]];
 let menu=data?.items||weekly.map(([name,price],i)=>{
  const slot=i<6?i:i+1,base=new Date(Date.UTC(2026,11,26)),todaySlot=Math.floor((today-base)/86400000)%14,diff=(slot-todaySlot+14)%14;
- return [slot,dateFa(new Date(today.getTime()+diff*86400000)),name,price,diff<=2];
+ return [slot,dateFa(new Date(today.getTime()+diff*86400000)),name,price,diff>=1&&diff<=2];
 });
 const todaySlot=(Math.floor((today-new Date(Date.UTC(2026,11,26)))/86400000)%14+14)%14;
 menu.sort((a,b)=>((a[0]-todaySlot+14)%14)-((b[0]-todaySlot+14)%14));
