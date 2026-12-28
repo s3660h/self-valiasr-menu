@@ -34,7 +34,7 @@ dialog{width:min(91%,430px);max-height:88dvh;overflow:auto;border:none;border-ra
 (()=>{
 const insideBale=window.parent!==window||!!window.BaleWebApp||/WebApp|bale/i.test(location.hash)||!!window.Bale?.WebApp?.initData;
 const $=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR'), money=n=>fa(n)+' تومان';
-const days=['دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه','یکشنبه'];
+const days=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
 function plate(name){
  let seed=75,rand=()=> (seed=seed*16807%2147483647)/2147483647;
  let circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',svg='<svg aria-hidden="true" viewBox="0 0 180 180">'+circle(90,90,83,'#fffdf2')+circle(90,90,76,'#e6dec9')+circle(90,90,73,'#fff9e9')+circle(90,90,65,'#ede2c9');
@@ -64,17 +64,17 @@ const now=new Date(),tz='Asia/Tehran';
 const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now).map(p=>[p.type,p.value]));
 const today=new Date(Date.UTC(+parts.year,+parts.month-1,+parts.day,8));
 const dateFa=d=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',{day:'numeric',month:'long',timeZone:tz}).format(d);
-const weekday=(today.getUTCDay()+6)%7;
-const weekly=[[5,'کشک و بادمجان',110000],[6,'عدس پلو',115000],[0,'پاستا چیکن',160000],[1,'خوراک مرغ',115000],[2,'قرمه سبزی مرغ',150000],[3,'جوجه کباب',175000]];
-let menu=data?.items||weekly.map(([day,name,price])=>{
- const diff=(day-weekday+7)%7;
- return [day,dateFa(new Date(today.getTime()+diff*86400000)),name,price,diff>1];
+const weekday=(today.getUTCDay()+1)%7;
+const weekly=[['کشک و بادمجان',220000],['عدس پلو با کشمش',230000],['پاستا چیکن آلفردو',320000],['خوراک مرغ و سیب‌زمینی',230000],['قرمه سبزی با مرغ',300000],['جوجه کباب',350000],['خوراک قارچ',222000],['پلو قیمه با گوشت گوسفندی',350000],['شوید پلو با شنسل',260000],['خوراک پاچین',230000],['خورشت کرفس',250000],['زرشک پلو با مرغ',350000]];
+let menu=data?.items||weekly.map(([name,price],i)=>{
+ const slot=i<6?i:i+1,base=new Date(Date.UTC(2026,11,26)),todaySlot=Math.floor((today-base)/86400000)%14,diff=(slot-todaySlot+14)%14;
+ return [slot,dateFa(new Date(today.getTime()+diff*86400000)),name,price,diff<=2];
 });
 const selected=new Set(data?.cart||[]);let review=false;
 let art=menu.map(m=>plate(m[2]));
 $('hero').insertAdjacentHTML('beforeend',plate('جوجه'));
 $('today').textContent=fixed?days[weekday]+' • '+dateFa(today):data.today;
-function popup(title,msg){$('caption').textContent=title;$('copy').textContent=msg;$('modal').showModal()}
+function popup(title,msg){$('caption').textContent=title;if(msg)$('copy').textContent=msg;$('modal').showModal()}
 $('ok').onclick=()=>$('modal').close();
 $('rules').onclick=()=>{$('copy').className='guest-copy';$('copy').innerHTML='🕜 رزرو غذا از ۴۸ ساعت قبل امکان‌پذیر است.<br>🕜 ساعت سرو: ۱۳:۳۰ تا ۱۴:۳۰<br>🥡 در صورت بردن غذا، هزینه بسته‌بندی جداگانه دریافت می‌شود.<br>🍱 هر سفارش در هر روز فقط برای یک غذاست.<br>🍱 هر فرد امکان رزرو دو غذای مهمان در هر روز را دارد.<br>🏫 غذا فقط در سالن غذاخوری (طبقه P) سرو می‌شود.<br><br>💚 ممنون از همراهی و رعایت شما.';popup('📜 قوانین غذای سلف','')};
 $('guest').onclick=()=>{$('copy').className='guest-copy';$('copy').innerHTML='<div class="guest-title">🌿 یارزاق</div><div>باسلام و احترام</div><br><div>شما اعضای مرکز، می‌توانید تا <b>۴ پرس غذا در هر روز</b> را به‌عنوان سفارش مهمان در سلف ثبت بفرمایید ⚘️</div><br><div>ثبت سفارش از طریق پیام به شناسهٔ زیر انجام می‌شود:</div><a class="guest-link" href="https://ble.ir/ali510T" target="_blank" rel="noopener">💬 پیام به ali510T <span>↗</span></a><a class="guest-phone" href="tel:09304350510">📞 ۰۹۳۰۴۳۵۰۵۱۰</a><div class="guest-note">برای تماس، روی شماره بزنید.</div>';popup('🧺 سفارش مهمان','')};
@@ -184,7 +184,7 @@ function charts(){
 $('mode').onclick=()=>switchMode(!adminMode);
 
 function render(){
- $('title').textContent=review?'🛒 سبد شما':'منوی هفته';
+ $('title').textContent=review?'🛒 سبد شما':'منوی دو‌هفته‌ای';
  $('back').hidden=!review;$('sub').hidden=review;
  $('sub').textContent=fa(menu.filter(m=>m[4]).length)+' روز قابل سفارش';
  $('list').replaceChildren();let total=0;
@@ -194,7 +194,7 @@ function render(){
  const row=document.createElement('button');row.className='row'+(on?' on':'');row.disabled=!open;
  row.setAttribute('aria-pressed',String(on));
  row.innerHTML='<span class="art" style="background:'+['#ffeed4','#ecedd9','#fce3ce','#e0f1ed'][i%4]+'">'+art[i]+'</span><span class="desc"><small></small><b></b><strong>'+fa(Number(price))+' <em>تومان</em></strong></span><span class="mark">'+(!open?'بسته':review?'−':on?'✓':'+')+'</span>';
- row.querySelector('small').textContent=days[day]+'  •  '+date;
+ row.querySelector('small').textContent=(day<7?'هفته اول، ':'هفته دوم، ')+days[day%7]+'  •  '+date;
  row.querySelector('b').textContent=name;
  row.onclick=()=>{on?selected.delete(day):selected.add(day);if(!selected.size)review=false;render();$('list').querySelectorAll('button')[i]?.focus({preventScroll:true})};
  $('list').append(row)
